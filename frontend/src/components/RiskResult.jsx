@@ -13,7 +13,7 @@ import OfficialVerificationCard from './OfficialVerificationCard'
  * - Provides accessible color + icon + text indicators
  * - Provides easy "Scan Another URL" reset action
  */
-export default function RiskResult({ result, onReset }) {
+export default function RiskResult({ result, onReset, onStartRecovery }) {
   if (!result) return null
 
   const {
@@ -36,7 +36,7 @@ export default function RiskResult({ result, onReset }) {
         risk_level === 'high' ? 'bg-rose-500/10' : (risk_level === 'suspicious' ? 'bg-amber-500/10' : 'bg-emerald-500/10')
       }`} />
 
-      {/* Header: Target Hostname & Reset Action */}
+      {/* Header: Target Hostname & Action Buttons */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
         <div className="min-w-0">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">
@@ -58,17 +58,34 @@ export default function RiskResult({ result, onReset }) {
           </p>
         </div>
 
-        {/* Scan Another URL Action Button */}
-        <button
-          onClick={onReset}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 active:bg-slate-600 text-xs sm:text-sm font-semibold text-slate-200 transition border border-slate-700 hover:border-slate-600 shrink-0 cursor-pointer min-h-[44px] shadow-sm"
-          aria-label="Scan another URL"
-        >
-          <svg className="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
-          <span>Scan Another URL</span>
-        </button>
+        {/* Action Buttons: Recovery Plan & Scan Another */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+          {onStartRecovery && (
+            <button
+              onClick={() => onStartRecovery({
+                url: hostname,
+                service: official_verification?.matched_service?.service_id || null,
+              })}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 active:bg-cyan-700 text-xs sm:text-sm font-bold text-white transition shadow-md cursor-pointer min-h-[44px]"
+            >
+              <svg className="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+              <span>Start Recovery Plan</span>
+            </button>
+          )}
+
+          <button
+            onClick={onReset}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 active:bg-slate-600 text-xs sm:text-sm font-semibold text-slate-200 transition border border-slate-700 hover:border-slate-600 shrink-0 cursor-pointer min-h-[44px] shadow-sm"
+            aria-label="Scan another URL"
+          >
+            <svg className="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Scan Another URL</span>
+          </button>
+        </div>
       </div>
 
       {/* 1. Combined Assessment Verdict Card */}

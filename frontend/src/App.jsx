@@ -1,8 +1,12 @@
 import React, { useState, useEffect } from 'react'
 import URLScanner from './components/URLScanner'
-import { checkBackendHealth, checkModelReadiness, checkRegistryStatus } from './services/api'
+import RecoveryWizard from './components/recovery/RecoveryWizard'
+import { checkBackendHealth, checkModelReadiness, checkRegistryStatus, getRecoveryStatus } from './services/api'
 
 export default function App() {
+  const [activeTab, setActiveTab] = useState('scanner') // 'scanner' | 'recovery'
+  const [recoveryContext, setRecoveryContext] = useState({ url: '', service: '' })
+
   const [healthStatus, setHealthStatus] = useState({
     loading: true,
     healthy: false,
@@ -24,16 +28,25 @@ export default function App() {
     error: null,
   })
 
+  const [recoveryEngineStatus, setRecoveryEngineStatus] = useState({
+    loading: true,
+    ready: false,
+    data: null,
+    error: null,
+  })
+
   const checkStatus = async () => {
     setHealthStatus(prev => ({ ...prev, loading: true, error: null }))
     setModelStatus(prev => ({ ...prev, loading: true, error: null }))
     setRegistryStatus(prev => ({ ...prev, loading: true, error: null }))
+    setRecoveryEngineStatus(prev => ({ ...prev, loading: true, error: null }))
 
-    // Parallel status checks across backend, model, and registry
-    const [healthRes, modelRes, regRes] = await Promise.all([
+    // Parallel status checks across backend, model, registry, and recovery engine
+    const [healthRes, modelRes, regRes, recRes] = await Promise.all([
       checkBackendHealth(),
       checkModelReadiness(),
       checkRegistryStatus(),
+      getRecoveryStatus(),
     ])
 
     setHealthStatus({
@@ -56,13 +69,20 @@ export default function App() {
       data: regRes.data,
       error: regRes.error,
     })
+
+    setRecoveryEngineStatus({
+      loading: false,
+      ready: recRes.ready,
+      data: recRes.data,
+      error: recRes.error,
+    })
   }
 
   useEffect(() => {
     checkStatus()
   }, [])
 
-  const allOperational = healthStatus.healthy && modelStatus.ready && registryStatus.ready
+  const allOperational = healthStatus.healthy && modelStatus.ready && registryStatus.ready && recoveryEngineStatus.ready
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans antialiased overflow-x-hidden selection:bg-cyan-500 selection:text-white">
@@ -79,7 +99,7 @@ export default function App() {
                 GovLink Rescue AI
               </span>
               <span className="hidden sm:inline-block ml-2.5 px-2 py-0.5 text-[11px] sm:text-xs font-medium rounded-full bg-cyan-950 text-cyan-400 border border-cyan-800 whitespace-nowrap">
-                Phase 3 Active
+                Phase 4: Agentic AI Active
               </span>
             </div>
           </div>
@@ -119,10 +139,58 @@ export default function App() {
             <span className="text-slate-600">•</span>
             <span className="px-2 py-0.5 rounded-full bg-slate-900 border border-slate-800 text-slate-400">InnovaX 1.0</span>
           </div>
+
+          {/* Module Switcher Tabs: Scanner vs Recovery Engine */}
+          <div className="flex items-center justify-center gap-2 max-w-md mx-auto pt-2">
+            <div className="w-full p-1 rounded-xl bg-slate-900 border border-slate-800 flex items-center gap-1 shadow-inner">
+              <button
+                type="button"
+                onClick={() => setActiveTab('scanner')}
+                className={`flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
+                  activeTab === 'scanner'
+                    ? 'bg-cyan-600 text-white shadow-md'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <span>URL Scanner</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveTab('recovery')}
+                className={`flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
+                  activeTab === 'recovery'
+                    ? 'bg-cyan-600 text-white shadow-md'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+                <span>Recovery Engine</span>
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* Core Interactive Tool: Phishing URL Scanner & Official Verifier */}
-        <URLScanner />
+        {/* Core Interactive Tool: Phishing Scanner or Recovery Wizard */}
+        {activeTab === 'scanner' ? (
+          <URLScanner
+            onStartRecovery={(ctx) => {
+              setRecoveryContext(ctx)
+              setActiveTab('recovery')
+            }}
+          />
+        ) : (
+          <RecoveryWizard
+            initialUrl={recoveryContext.url}
+            initialService={recoveryContext.service}
+            onClose={() => setActiveTab('scanner')}
+          />
+        )}
 
         {/* System Health, ML Model & Registry Status Card */}
         <section aria-labelledby="status-heading" className="bg-slate-900/90 border border-slate-800 rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 shadow-xl relative overflow-hidden">
@@ -159,8 +227,8 @@ export default function App() {
             </button>
           </div>
 
-          {/* Responsive Status Cards Grid (4 Columns) */}
-          <div className="mt-5 sm:mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          {/* Responsive Status Cards Grid (5 Columns) */}
+          <div className="mt-5 sm:mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
             <div className="bg-slate-950/70 border border-slate-800/80 rounded-lg sm:rounded-xl p-3.5 sm:p-4 min-w-0">
               <span className="text-[11px] sm:text-xs text-slate-400 uppercase tracking-wider font-semibold block">FastAPI Engine</span>
               <div className="mt-1.5 flex items-center gap-2">
@@ -194,7 +262,7 @@ export default function App() {
                 ) : modelStatus.ready ? (
                   <span className="text-cyan-400 font-bold text-xs sm:text-sm flex items-center gap-1.5 truncate" title="Random Forest (150 trees)">
                     <span className="w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
-                    v1.0.0 (150 Trees) Ready
+                    v1.0.0 (150 Trees)
                   </span>
                 ) : (
                   <span className="text-amber-400 font-bold text-xs sm:text-sm flex items-center gap-1.5">
@@ -222,6 +290,28 @@ export default function App() {
                   <span className="text-amber-400 font-bold text-xs sm:text-sm flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
                     Registry Standby
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="bg-slate-950/70 border border-slate-800/80 rounded-lg sm:rounded-xl p-3.5 sm:p-4 min-w-0">
+              <span className="text-[11px] sm:text-xs text-slate-400 uppercase tracking-wider font-semibold block">Recovery Engine</span>
+              <div className="mt-1.5 flex items-center gap-2">
+                {recoveryEngineStatus.loading ? (
+                  <span className="text-slate-400 text-xs sm:text-sm flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-slate-500 animate-ping"></span>
+                    Loading Engine...
+                  </span>
+                ) : recoveryEngineStatus.ready ? (
+                  <span className="text-cyan-400 font-bold text-xs sm:text-sm flex items-center gap-1.5 truncate">
+                    <span className="w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
+                    v1.0.0 (12 Playbooks) Ready
+                  </span>
+                ) : (
+                  <span className="text-amber-400 font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+                    Engine Offline
                   </span>
                 )}
               </div>

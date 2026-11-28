@@ -1,0 +1,783 @@
+{
+  "metadata": {
+    "playbooks_version": "1.0.0",
+    "last_updated": "2026-11-28",
+    "total_playbooks": 12,
+    "scope": "Sri Lankan Citizen Recovery Playbooks for GovPay and Government-Service Impersonation Scams",
+    "authoritative_sources": [
+      "Sri Lanka Computer Emergency Readiness Team (Sri Lanka CERT|CC)",
+      "Central Bank of Sri Lanka (CBSL) Financial Consumer Protection Department",
+      "Sri Lanka Police - Criminal Investigation Department (CID) Cyber Crime Division",
+      "LankaPay (Pvt) Ltd - National Payment Network & GovPay Operations",
+      "Government Information Centre (GIC 1919) - Sri Lanka"
+    ]
+  },
+  "playbooks": [
+    {
+      "playbook_id": "PLAYBOOK-01-MSG-PREVENTION",
+      "title": "Suspicious Message Received (No Interaction)",
+      "applicable_exposure_categories": [
+        "received_message_only"
+      ],
+      "trigger_conditions": {
+        "opened_message_or_link": false,
+        "submitted_information": false
+      },
+      "urgency": "ROUTINE",
+      "action_templates": [
+        {
+          "template_id": "ACT-MSG-01",
+          "title": "Do Not Open or Click Embedded Links",
+          "description": "Leave the message unopened and avoid clicking any embedded links or opening attachments. Sri Lankan government agencies never send unsolicited payment links threatening imminent warrant arrest.",
+          "category": "preventive_containment",
+          "priority": 1,
+          "urgency": "ROUTINE",
+          "reason": "Prevents device telemetry collection or malware payload delivery.",
+          "dependency_template_ids": [],
+          "official_contact_reference": null,
+          "alternative_template_ids": []
+        },
+        {
+          "template_id": "ACT-MSG-02",
+          "title": "Verify Genuine Inquiries via GIC 1919 or Post Office",
+          "description": "If you suspect you have an outstanding traffic fine or municipal fee, verify it independently by calling the Government Information Centre at 1919 or visiting any Post Office islandwide with your vehicle registration details.",
+          "category": "verification_and_monitoring",
+          "priority": 3,
+          "urgency": "ROUTINE",
+          "reason": "Confirms authentic status through official government channels without interacting with scammers.",
+          "dependency_template_ids": [],
+          "official_contact_reference": {
+            "entity": "Government Information Centre (GIC)",
+            "hotline": "1919",
+            "url": "https://gic.gov.lk/gic/index.php/en/component/org/?id=1&task=org"
+          },
+          "alternative_template_ids": []
+        },
+        {
+          "template_id": "ACT-MSG-03",
+          "title": "Block Sender Number & Delete Message",
+          "description": "Block the sender number or WhatsApp contact within your messaging application to prevent subsequent follow-up scams.",
+          "category": "preventive_containment",
+          "priority": 4,
+          "urgency": "ROUTINE",
+          "reason": "Reduces exposure to secondary social-engineering attempts.",
+          "dependency_template_ids": [
+            "ACT-MSG-01"
+          ],
+          "official_contact_reference": null,
+          "alternative_template_ids": []
+        }
+      ],
+      "alternative_actions": [],
+      "human_confirmation_required": true,
+      "evidence_ids": [
+        "EVID-GIC-001",
+        "EVID-POLICE-001"
+      ],
+      "authoritative_source_urls": [
+        "https://gic.gov.lk/gic/index.php/en/component/org/?id=1&task=org",
+        "https://www.police.lk/index.php/contact-us"
+      ],
+      "verified_at": "2026-11-28",
+      "review_due_at": "2027-05-28",
+      "limitations": "Preventive guidance applies when no links were clicked and no credentials were submitted.",
+      "version": "1.0.0"
+    },
+    {
+      "playbook_id": "PLAYBOOK-02-LINK-OPENED",
+      "title": "Suspicious Link Opened (No Data Submitted)",
+      "applicable_exposure_categories": [
+        "clicked_link_only"
+      ],
+      "trigger_conditions": {
+        "opened_message_or_link": true,
+        "submitted_information": false
+      },
+      "urgency": "ROUTINE",
+      "action_templates": [
+        {
+          "template_id": "ACT-LNK-01",
+          "title": "Preserve Incident Evidence & Close Suspicious Browser Tab",
+          "description": "Take a screenshot of the deceptive message and note sender details. Close the browser tab immediately. Do NOT reopen or re-click the link. Do NOT clear browser data or history as a routine first step, as the exact URL parameters and visit timestamp provide vital digital evidence for Sri Lanka CERT and police investigations.",
+          "category": "technical_containment",
+          "priority": 2,
+          "urgency": "ROUTINE",
+          "reason": "Preserves essential digital evidence before performing any browser cleanup.",
+          "dependency_template_ids": [],
+          "official_contact_reference": null,
+          "alternative_template_ids": []
+        },
+        {
+          "template_id": "ACT-LNK-02",
+          "title": "Check Downloads Folder for Unintended Files",
+          "description": "Open your browser download manager or Downloads folder. Verify that no file (.apk, .exe, .zip) was automatically downloaded in the background. If an unexpected file is present, do NOT open or execute it. Clearing browser cache is not a routine malware removal action; if an unverified file was run, seek qualified technical assistance.",
+          "category": "technical_containment",
+          "priority": 3,
+          "urgency": "ROUTINE",
+          "reason": "Ensures drive-by download files are identified and deleted before execution.",
+          "dependency_template_ids": [],
+          "official_contact_reference": null,
+          "alternative_template_ids": []
+        }
+      ],
+      "alternative_actions": [],
+      "human_confirmation_required": true,
+      "evidence_ids": [
+        "EVID-CERT-001"
+      ],
+      "authoritative_source_urls": [
+        "https://www.cert.gov.lk/contact/"
+      ],
+      "verified_at": "2026-11-28",
+      "review_due_at": "2027-05-28",
+      "limitations": "Assumes device operating system is reasonably up-to-date against zero-click browser exploits.",
+      "version": "1.0.0"
+    },
+    {
+      "playbook_id": "PLAYBOOK-03-NIC-IDENTITY",
+      "title": "Personal Identity Information Exposed (NIC / Name / Address)",
+      "applicable_exposure_categories": [
+        "entered_name_contact",
+        "entered_nic_identity"
+      ],
+      "trigger_conditions": {
+        "submitted_information": true
+      },
+      "urgency": "ROUTINE",
+      "action_templates": [
+        {
+          "template_id": "ACT-NIC-01",
+          "title": "Monitor for Impersonation and SIM-Swap Attempts",
+          "description": "Be vigilant for unexpected network disconnects or SMS notifications from your mobile operator regarding SIM re-issuance. Attackers with NIC details frequently attempt fraudulent SIM swaps.",
+          "category": "identity_protection",
+          "priority": 3,
+          "urgency": "ROUTINE",
+          "reason": "Protects against telecom identity theft and subsequent 2FA interception.",
+          "dependency_template_ids": [],
+          "official_contact_reference": null,
+          "alternative_template_ids": []
+        },
+        {
+          "template_id": "ACT-NIC-02",
+          "title": "File Identity Compromise Incident with Sri Lanka CERT",
+          "description": "Report the impersonation portal and NIC exposure to Sri Lanka CERT via hotline 101 or email report@cert.gov.lk for formal registry flagging.",
+          "category": "reporting",
+          "priority": 5,
+          "urgency": "ROUTINE",
+          "reason": "Enables national cyber incident coordination and helps block malicious infrastructure.",
+          "dependency_template_ids": [],
+          "official_contact_reference": {
+            "entity": "Sri Lanka CERT|CC",
+            "hotline": "101",
+            "email": "report@cert.gov.lk",
+            "url": "https://www.cert.gov.lk/contact/"
+          },
+          "alternative_template_ids": []
+        }
+      ],
+      "alternative_actions": [],
+      "human_confirmation_required": true,
+      "evidence_ids": [
+        "EVID-CERT-001"
+      ],
+      "authoritative_source_urls": [
+        "https://www.cert.gov.lk/contact/"
+      ],
+      "verified_at": "2026-11-28",
+      "review_due_at": "2027-05-28",
+      "limitations": "Does not replace legal police complaints in cases of active identity fraud or loan fraud.",
+      "version": "1.0.0"
+    },
+    {
+      "playbook_id": "PLAYBOOK-04-ACCOUNT-CREDENTIALS",
+      "title": "Online Portal Account Credentials Exposed",
+      "applicable_exposure_categories": [
+        "entered_account_credentials"
+      ],
+      "trigger_conditions": {
+        "submitted_information": true
+      },
+      "urgency": "URGENT",
+      "action_templates": [
+        {
+          "template_id": "ACT-ACC-01",
+          "title": "Change Password from a Clean Device",
+          "description": "Immediately access the legitimate portal directly (typing the known official URL manually) and change your account password. If you reused this password across other accounts, change those immediately.",
+          "category": "credential_remediation",
+          "priority": 2,
+          "urgency": "URGENT",
+          "reason": "Prevents unauthorized account takeover.",
+          "dependency_template_ids": [],
+          "official_contact_reference": null,
+          "alternative_template_ids": []
+        },
+        {
+          "template_id": "ACT-ACC-02",
+          "title": "Revoke Active Sessions & Enable 2-Factor Authentication",
+          "description": "Log into the official service settings, terminate all active browser/mobile sessions, and enable multi-factor authentication (preferring an authenticator app over SMS if supported).",
+          "category": "credential_remediation",
+          "priority": 3,
+          "urgency": "URGENT",
+          "reason": "Invalidates stolen session tokens and closes persistent attacker access.",
+          "dependency_template_ids": [
+            "ACT-ACC-01"
+          ],
+          "official_contact_reference": null,
+          "alternative_template_ids": []
+        }
+      ],
+      "alternative_actions": [],
+      "human_confirmation_required": true,
+      "evidence_ids": [
+        "EVID-CERT-001"
+      ],
+      "authoritative_source_urls": [
+        "https://www.cert.gov.lk/contact/"
+      ],
+      "verified_at": "2026-11-28",
+      "review_due_at": "2027-05-28",
+      "limitations": "Applies to general accounts. Banking credentials require financial playbooks.",
+      "version": "1.0.0"
+    },
+    {
+      "playbook_id": "PLAYBOOK-05-BANKING-CREDENTIALS",
+      "title": "Online / Mobile Banking Credentials Exposed",
+      "applicable_exposure_categories": [
+        "entered_banking_credentials"
+      ],
+      "trigger_conditions": {
+        "submitted_information": true
+      },
+      "urgency": "IMMEDIATE",
+      "action_templates": [
+        {
+          "template_id": "ACT-BNK-01",
+          "title": "Call Official Bank Card Center Hotline to Freeze Netbanking",
+          "description": "Immediately call your bank's official 24/7 hotline using the number printed on the back of your physical bank card or official bank statement. Instruct the agent to immediately freeze online banking access and temporarily disable fund transfers.",
+          "category": "financial_containment",
+          "priority": 1,
+          "urgency": "IMMEDIATE",
+          "reason": "Directly stops unauthorized electronic fund transfers in real-time.",
+          "dependency_template_ids": [],
+          "official_contact_reference": {
+            "note": "Use the official phone number printed on the back of your physical ATM/debit card, NOT numbers provided in SMS messages."
+          },
+          "alternative_template_ids": [
+            "ACT-BNK-ALT-APP",
+            "ACT-BNK-ALT-BRANCH"
+          ]
+        },
+        {
+          "template_id": "ACT-BNK-02",
+          "title": "Change Online Banking Password & Security Questions",
+          "description": "From a separate trusted device, log in through your bank's verified official portal or app and change your online banking password, transaction PIN, and security questions.",
+          "category": "credential_remediation",
+          "priority": 2,
+          "urgency": "IMMEDIATE",
+          "reason": "Neutralizes the compromised authentication secrets.",
+          "dependency_template_ids": [
+            "ACT-BNK-01"
+          ],
+          "official_contact_reference": null,
+          "alternative_template_ids": []
+        }
+      ],
+      "alternative_actions": [
+        {
+          "alternative_id": "ACT-BNK-ALT-APP",
+          "replaces_template_id": "ACT-BNK-01",
+          "title": "Alternative: Temporary Self-Lock via Official Bank App (Trusted Device Only)",
+          "description": "Precondition: Only viable if your official mobile banking app is ALREADY authenticated on a separate trusted, uncompromised phone. Do NOT sign into online banking on a device that may harbor malware or credential stealers. Navigate to security settings to toggle Freeze Netbanking. If unavailable, proceed immediately to the nearest bank branch.",
+          "category": "financial_containment",
+          "priority": 1,
+          "urgency": "IMMEDIATE",
+          "reason": "Provides immediate containment when call center queues are delayed.",
+          "requires_user_confirmation": true
+        },
+        {
+          "alternative_id": "ACT-BNK-ALT-BRANCH",
+          "replaces_template_id": "ACT-BNK-01",
+          "title": "Alternative: Emergency Physical Visit to Nearest Bank Branch",
+          "description": "If digital channels and phone hotlines are unreachable, proceed immediately to the nearest branch of your commercial bank with your National Identity Card and passbook to request an urgent manual debit freeze.",
+          "category": "financial_containment",
+          "priority": 1,
+          "urgency": "IMMEDIATE",
+          "reason": "Provides in-person statutory banking intervention.",
+          "requires_user_confirmation": true
+        }
+      ],
+      "human_confirmation_required": true,
+      "evidence_ids": [
+        "EVID-GOVPAY-002"
+      ],
+      "authoritative_source_urls": [
+        "https://www.cbsl.gov.lk/en/payments/national-payment-system"
+      ],
+      "verified_at": "2026-11-28",
+      "review_due_at": "2027-05-28",
+      "limitations": "GovLink Rescue AI cannot contact your bank directly. The citizen must call or visit the bank.",
+      "version": "1.0.0"
+    },
+    {
+      "playbook_id": "PLAYBOOK-06-CARD-EXPOSURE",
+      "title": "Debit / Credit Card Details Exposed",
+      "applicable_exposure_categories": [
+        "entered_card_details"
+      ],
+      "trigger_conditions": {
+        "submitted_information": true
+      },
+      "urgency": "IMMEDIATE",
+      "action_templates": [
+        {
+          "template_id": "ACT-CRD-01",
+          "title": "Instantly Freeze / Block Card via Official Bank Hotline",
+          "description": "Call your issuing bank's card operations center immediately and state: 'I suspect my debit/credit card was entered into a phishing website. Please block the card immediately and reissue a replacement with a new card number.'",
+          "category": "financial_containment",
+          "priority": 1,
+          "urgency": "IMMEDIATE",
+          "reason": "Stops fraudulent card-not-present (CNP) e-commerce transactions and international merchant charges.",
+          "dependency_template_ids": [],
+          "official_contact_reference": {
+            "note": "Look at the 24/7 Card Center hotline number embossed or printed on the back of your card."
+          },
+          "alternative_template_ids": [
+            "ACT-CRD-ALT-APP"
+          ]
+        },
+        {
+          "template_id": "ACT-CRD-02",
+          "title": "Check Recent Mini-Statement for Test Debits",
+          "description": "Review your recent account activity via your banking app or SMS alerts for small test charges (e.g. LKR 100 - 500 or USD 1.00) often performed by scammers to validate card numbers.",
+          "category": "financial_containment",
+          "priority": 2,
+          "urgency": "IMMEDIATE",
+          "reason": "Identifies early transaction attempts before major balance draining occurs.",
+          "dependency_template_ids": [
+            "ACT-CRD-01"
+          ],
+          "official_contact_reference": null,
+          "alternative_template_ids": []
+        }
+      ],
+      "alternative_actions": [
+        {
+          "alternative_id": "ACT-CRD-ALT-APP",
+          "replaces_template_id": "ACT-CRD-01",
+          "title": "Alternative: In-App Temporary Card Lock (Trusted Device Only)",
+          "description": "Precondition: Only viable if your bank verified mobile app is ALREADY installed and authenticated on a trusted, uncompromised device. Do NOT install or sign into new banking applications on a potentially compromised phone. If available, open the app, navigate to Card Management, and toggle temporary card lock. If you do not have an authenticated app on a trusted device, call the 24/7 card center phone number printed on the back of your physical plastic card or proceed to the nearest bank branch.",
+          "category": "financial_containment",
+          "priority": 1,
+          "urgency": "IMMEDIATE",
+          "reason": "Enables instant local self-containment only when trusted authenticated app access is already present.",
+          "requires_user_confirmation": true
+        },
+        {
+          "alternative_id": "ACT-CRD-ALT-BRANCH",
+          "replaces_template_id": "ACT-CRD-01",
+          "title": "Alternative: Emergency Physical Visit to Nearest Bank Branch",
+          "description": "If phone hotlines are congested and you do not have an authenticated mobile app on a trusted device, proceed immediately to the nearest physical branch of your issuing bank with your National Identity Card to request an urgent manual card block and account protection hold.",
+          "category": "financial_containment",
+          "priority": 1,
+          "urgency": "IMMEDIATE",
+          "reason": "Provides in-person statutory banking intervention when digital and phone channels are inaccessible.",
+          "requires_user_confirmation": true
+        }
+      ],
+      "human_confirmation_required": true,
+      "evidence_ids": [
+        "EVID-GOVPAY-001",
+        "EVID-GOVPAY-002"
+      ],
+      "authoritative_source_urls": [
+        "https://www.lankapay.net/products/cefts/",
+        "https://www.cbsl.gov.lk/en/financial-consumer-protection"
+      ],
+      "verified_at": "2026-11-28",
+      "review_due_at": "2027-05-28",
+      "limitations": "Only the citizen cardholder can authorize card blocking with their issuing financial institution.",
+      "version": "1.0.0"
+    },
+    {
+      "playbook_id": "PLAYBOOK-07-OTP-PIN-EXPOSURE",
+      "title": "One-Time Password (OTP) or PIN Shared",
+      "applicable_exposure_categories": [
+        "shared_otp_code",
+        "shared_pin"
+      ],
+      "trigger_conditions": {
+        "submitted_information": true
+      },
+      "urgency": "IMMEDIATE",
+      "action_templates": [
+        {
+          "template_id": "ACT-OTP-01",
+          "title": "Emergency Call to Bank: Report Active 2FA/OTP Compromise",
+          "description": "Call your bank's 24/7 emergency card center immediately. Tell the agent clearly: 'I entered an SMS OTP on a deceptive site just now. Freeze my account immediately to stop outgoing transfers.'",
+          "category": "financial_containment",
+          "priority": 1,
+          "urgency": "IMMEDIATE",
+          "reason": "OTPs authorize irreversible real-time funds settlement or payee registrations. Minutes matter.",
+          "dependency_template_ids": [],
+          "official_contact_reference": {
+            "note": "Call bank emergency number immediately. Do not delay."
+          },
+          "alternative_template_ids": [
+            "ACT-BNK-ALT-APP"
+          ]
+        },
+        {
+          "template_id": "ACT-OTP-02",
+          "title": "Change ATM PIN and App Passcode Immediately",
+          "description": "If you entered an ATM PIN, app login PIN, or card PIN, go to an official ATM or authorized mobile app and update your PIN immediately.",
+          "category": "credential_remediation",
+          "priority": 2,
+          "urgency": "IMMEDIATE",
+          "reason": "Prevents unauthorized ATM withdrawals or app impersonation.",
+          "dependency_template_ids": [
+            "ACT-OTP-01"
+          ],
+          "official_contact_reference": null,
+          "alternative_template_ids": []
+        }
+      ],
+      "alternative_actions": [],
+      "human_confirmation_required": true,
+      "evidence_ids": [
+        "EVID-GOVPAY-002"
+      ],
+      "authoritative_source_urls": [
+        "https://www.cbsl.gov.lk/en/financial-consumer-protection"
+      ],
+      "verified_at": "2026-11-28",
+      "review_due_at": "2027-05-28",
+      "limitations": "If a transaction was already cleared through national settlement switches, immediate dispute filing is required under CBSL guidelines.",
+      "version": "1.0.0"
+    },
+    {
+      "playbook_id": "PLAYBOOK-08-UNAUTHORIZED-TRANSACTION",
+      "title": "Unauthorized Financial Loss or Funds Transferred",
+      "applicable_exposure_categories": [
+        "transferred_money",
+        "observed_unauthorized_transactions"
+      ],
+      "trigger_conditions": {
+        "made_payment": true
+      },
+      "urgency": "IMMEDIATE",
+      "action_templates": [
+        {
+          "template_id": "ACT-TX-01",
+          "title": "Lodge Formal Transaction Dispute with Bank (Card Dispute or Transfer Recall)",
+          "description": "Contact your bank within 24 hours to formally record an unauthorized transaction dispute. For card debits, request a Visa/Mastercard card fraud dispute investigation and chargeback form. For direct bank transfers (CEFTS), request an urgent interbank recall through LankaPay (noting that CEFTS transfers settle in real-time and stop-payments apply only before clearing). Request a formal Complaint Reference Number. Note: Transaction reversal or reimbursement is subject to bank fraud investigation and cannot be guaranteed.",
+          "category": "financial_containment",
+          "priority": 2,
+          "urgency": "IMMEDIATE",
+          "reason": "Initiates formal dispute investigation or interbank recall without displacing urgent containment.",
+          "dependency_template_ids": [],
+          "official_contact_reference": {
+            "authority": "Central Bank of Sri Lanka (CBSL) Financial Consumer Protection",
+            "url": "https://www.cbsl.gov.lk/en/financial-consumer-protection"
+          },
+          "alternative_template_ids": []
+        },
+        {
+          "template_id": "ACT-TX-02",
+          "title": "Preserve All Transaction & Phishing Evidence",
+          "description": "Take clear screenshots of: (1) The SMS notification with timestamp, (2) The transaction reference number, (3) The phishing web link / SMS message, (4) Call records. Do NOT delete the original SMS.",
+          "category": "evidence_preservation",
+          "priority": 2,
+          "urgency": "IMMEDIATE",
+          "reason": "Crucial evidence required by police investigators and bank fraud audit teams.",
+          "dependency_template_ids": [],
+          "official_contact_reference": null,
+          "alternative_template_ids": []
+        },
+        {
+          "template_id": "ACT-TX-03",
+          "title": "Lodge Complaint with Sri Lanka Police CID Cyber Crime Division",
+          "description": "File a formal complaint with the Criminal Investigation Department (CID) Cyber Crime Division (phone: +94 11 232 4663 / +94 11 233 7432, email: tele.branch@police.lk) or your nearest local Police Station. Obtain a certified police complaint entry copy. Note: 119 is strictly for immediate life-safety emergencies, whereas cyber financial fraud should be reported to the Cyber Crime Division or your local station.",
+          "category": "reporting",
+          "priority": 3,
+          "urgency": "URGENT",
+          "reason": "Banks often require an official police complaint entry copy to process stolen fund recovery claims.",
+          "dependency_template_ids": [
+            "ACT-TX-02"
+          ],
+          "official_contact_reference": {
+            "entity": "Sri Lanka Police CID Cyber Crime Division",
+            "phone": "+94 11 232 4663",
+            "alternative_phone": "+94 11 233 7432",
+            "email": "tele.branch@police.lk",
+            "in_person": "Nearest Local Police Station (CIB Branch)",
+            "note": "119 is strictly for immediate physical safety emergencies. Dedicated cybercrime reporting is handled by the CID Cyber Crime Division or local police stations."
+          },
+          "alternative_template_ids": []
+        }
+      ],
+      "alternative_actions": [],
+      "human_confirmation_required": true,
+      "evidence_ids": [
+        "EVID-POLICE-001",
+        "EVID-GOVPAY-002"
+      ],
+      "authoritative_source_urls": [
+        "https://www.police.lk/index.php/contact-us",
+        "https://www.cbsl.gov.lk/en/financial-consumer-protection"
+      ],
+      "verified_at": "2026-11-28",
+      "review_due_at": "2027-05-28",
+      "limitations": "GovLink Rescue AI cannot guarantee fund recovery. Recovery depends on bank investigation and legal police processes.",
+      "version": "1.0.0"
+    },
+    {
+      "playbook_id": "PLAYBOOK-09-MALICIOUS-APP",
+      "title": "Suspicious Mobile Application (.apk) Installed",
+      "applicable_exposure_categories": [
+        "downloaded_app",
+        "installed_app",
+        "granted_permissions"
+      ],
+      "trigger_conditions": {
+        "downloaded_app": true
+      },
+      "urgency": "IMMEDIATE",
+      "action_templates": [
+        {
+          "template_id": "ACT-APP-01",
+          "title": "Immediately Enable Airplane Mode to Cut Network Access",
+          "description": "Turn on Airplane Mode immediately and turn off Wi-Fi. This severs the malicious app's connection to its Command and Control server and blocks outgoing SMS theft.",
+          "category": "technical_containment",
+          "priority": 1,
+          "urgency": "IMMEDIATE",
+          "reason": "Prevents ongoing credential exfiltration, background SMS forwarding, and botnet communication.",
+          "dependency_template_ids": [],
+          "official_contact_reference": null,
+          "alternative_template_ids": []
+        },
+        {
+          "template_id": "ACT-APP-02",
+          "title": "Boot in Safe Mode & Uninstall Suspicious App",
+          "description": "Restart your phone into Safe Mode (holding Power and pressing 'Reboot to Safe Mode'). Go to Settings -> Apps, locate the unknown or recent application, revoke administrator permissions, and click Uninstall.",
+          "category": "technical_containment",
+          "priority": 2,
+          "urgency": "IMMEDIATE",
+          "reason": "Safe Mode prevents third-party apps from running background persistence mechanisms during uninstallation.",
+          "dependency_template_ids": [
+            "ACT-APP-01"
+          ],
+          "official_contact_reference": null,
+          "alternative_template_ids": [
+            "ACT-APP-ALT-RESET"
+          ]
+        },
+        {
+          "template_id": "ACT-APP-03",
+          "title": "Reset Sensitive Credentials from a Separate Trusted Device",
+          "description": "Do NOT log into your banking apps from the affected phone until clean. Use a separate trusted device (family member's phone or desktop) to change passwords.",
+          "category": "credential_remediation",
+          "priority": 3,
+          "urgency": "URGENT",
+          "reason": "Prevents keylogger software on the compromised phone from recording your new passwords.",
+          "dependency_template_ids": [
+            "ACT-APP-02"
+          ],
+          "official_contact_reference": null,
+          "alternative_template_ids": []
+        }
+      ],
+      "alternative_actions": [
+        {
+          "alternative_id": "ACT-APP-ALT-RESET",
+          "replaces_template_id": "ACT-APP-02",
+          "title": "Alternative: Consult Qualified Technical Assistance / Authorized Service Center",
+          "description": "If the suspicious app cannot be uninstalled or retains device administrator privileges, do NOT attempt unverified factory reset procedures that could cause personal data loss or destroy forensic traces. Disconnect the device from all networks (keep Airplane Mode enabled) and bring the phone to an authorized manufacturer service center or qualified cybersecurity professional for hardware diagnosis and safe eradication.",
+          "category": "technical_containment",
+          "priority": 2,
+          "urgency": "IMMEDIATE",
+          "reason": "Ensures malware is safely assessed and eradicated by qualified personnel without routine factory resets.",
+          "requires_user_confirmation": true
+        }
+      ],
+      "human_confirmation_required": true,
+      "evidence_ids": [
+        "EVID-CERT-001"
+      ],
+      "authoritative_source_urls": [
+        "https://www.cert.gov.lk/contact/"
+      ],
+      "verified_at": "2026-11-28",
+      "review_due_at": "2027-05-28",
+      "limitations": "Ensure device data backup before performing factory resets.",
+      "version": "1.0.0"
+    },
+    {
+      "playbook_id": "PLAYBOOK-10-REMOTE-ACCESS",
+      "title": "Remote Access Tool (AnyDesk / TeamViewer) Granted",
+      "applicable_exposure_categories": [
+        "granted_remote_access"
+      ],
+      "trigger_conditions": {
+        "submitted_information": true
+      },
+      "urgency": "IMMEDIATE",
+      "action_templates": [
+        {
+          "template_id": "ACT-RMT-01",
+          "title": "Sever Internet Connection Immediately",
+          "description": "Disconnect your Wi-Fi, unplug Ethernet cables, or enable Airplane mode on your device immediately to terminate the active remote session.",
+          "category": "technical_containment",
+          "priority": 1,
+          "urgency": "IMMEDIATE",
+          "reason": "Directly blocks the attacker from actively viewing your screen or interacting with applications.",
+          "dependency_template_ids": [],
+          "official_contact_reference": null,
+          "alternative_template_ids": []
+        },
+        {
+          "template_id": "ACT-RMT-02",
+          "title": "Uninstall Remote Access Applications",
+          "description": "Uninstall AnyDesk, TeamViewer, QuickSupport, or other remote utilities you were instructed to install by the caller.",
+          "category": "technical_containment",
+          "priority": 2,
+          "urgency": "IMMEDIATE",
+          "reason": "Removes the remote connection software.",
+          "dependency_template_ids": [
+            "ACT-RMT-01"
+          ],
+          "official_contact_reference": null,
+          "alternative_template_ids": []
+        }
+      ],
+      "alternative_actions": [],
+      "human_confirmation_required": true,
+      "evidence_ids": [
+        "EVID-CERT-001"
+      ],
+      "authoritative_source_urls": [
+        "https://www.cert.gov.lk/contact/"
+      ],
+      "verified_at": "2026-11-28",
+      "review_due_at": "2027-05-28",
+      "limitations": "Applies when third-party remote screen-sharing tools were installed.",
+      "version": "1.0.0"
+    },
+    {
+      "playbook_id": "PLAYBOOK-11-UNKNOWN-EXPOSURE",
+      "title": "Uncertain / Unconfirmed Exposure Assessment",
+      "applicable_exposure_categories": [
+        "unsure_exposure"
+      ],
+      "trigger_conditions": {},
+      "urgency": "URGENT",
+      "action_templates": [
+        {
+          "template_id": "ACT-UNK-01",
+          "title": "Review Bank Account Balances and Active Payees",
+          "description": "Log into your banking app from a trusted device and inspect recent transactions and newly added registered third-party payees.",
+          "category": "verification_and_monitoring",
+          "priority": 2,
+          "urgency": "URGENT",
+          "reason": "Detects silent fund diversion or unauthorized beneficiary additions.",
+          "dependency_template_ids": [],
+          "official_contact_reference": null,
+          "alternative_template_ids": []
+        },
+        {
+          "template_id": "ACT-UNK-02",
+          "title": "Precautionary Password Update on Primary Accounts",
+          "description": "Change passwords for your primary email and banking accounts as a precautionary safeguard.",
+          "category": "credential_remediation",
+          "priority": 3,
+          "urgency": "ROUTINE",
+          "reason": "Secures core accounts against potential unauthorized access.",
+          "dependency_template_ids": [],
+          "official_contact_reference": null,
+          "alternative_template_ids": []
+        }
+      ],
+      "alternative_actions": [],
+      "human_confirmation_required": true,
+      "evidence_ids": [
+        "EVID-CERT-001"
+      ],
+      "authoritative_source_urls": [
+        "https://www.cert.gov.lk/contact/"
+      ],
+      "verified_at": "2026-11-28",
+      "review_due_at": "2027-05-28",
+      "limitations": "Precautionary actions based on reported uncertainty.",
+      "version": "1.0.0"
+    },
+    {
+      "playbook_id": "PLAYBOOK-12-GOV-IMPERSONATION-REPORT",
+      "title": "Government-Service Impersonation Incident Reporting",
+      "applicable_exposure_categories": [
+        "entered_card_details",
+        "shared_otp_code",
+        "shared_pin",
+        "entered_banking_credentials",
+        "entered_account_credentials",
+        "transferred_money",
+        "observed_unauthorized_transactions",
+        "entered_nic_identity",
+        "installed_app",
+        "granted_remote_access"
+      ],
+      "trigger_conditions": {},
+      "urgency": "ROUTINE",
+      "action_templates": [
+        {
+          "template_id": "ACT-REP-01",
+          "title": "Submit Phishing URL and Incident Report to Sri Lanka CERT",
+          "description": "Submit the phishing link and message screenshot to Sri Lanka CERT|CC via hotline 101 or email report@cert.gov.lk for domain registrar takedown.",
+          "category": "reporting",
+          "priority": 4,
+          "urgency": "ROUTINE",
+          "reason": "Enables national takedown coordination to protect other citizens.",
+          "dependency_template_ids": [],
+          "official_contact_reference": {
+            "entity": "Sri Lanka CERT|CC",
+            "hotline": "101",
+            "email": "report@cert.gov.lk",
+            "url": "https://www.cert.gov.lk/contact/"
+          },
+          "alternative_template_ids": []
+        },
+        {
+          "template_id": "ACT-REP-02",
+          "title": "Lodge Cyber Crime Incident Report with Sri Lanka Police",
+          "description": "Report the impersonation attempt or fraudulent communication to Sri Lanka Police CID Cyber Crime Division (+94 11 232 4663 / +94 11 233 7432, email: tele.branch@police.lk) or your nearest local police station. Note: 119 is strictly for immediate life-safety emergencies.",
+          "category": "reporting",
+          "priority": 5,
+          "urgency": "ROUTINE",
+          "reason": "Establishes an official law enforcement record of cyber impersonation.",
+          "dependency_template_ids": [],
+          "official_contact_reference": {
+            "entity": "Sri Lanka Police Cyber Crime Division",
+            "phone": "+94 11 232 4663",
+            "alternative_phone": "+94 11 233 7432",
+            "email": "tele.branch@police.lk",
+            "in_person": "Nearest Local Police Station",
+            "note": "119 is strictly for immediate physical safety emergencies. Dedicated cybercrime reports should be filed with CID Cyber Crime or your local station."
+          },
+          "alternative_template_ids": []
+        }
+      ],
+      "alternative_actions": [],
+      "human_confirmation_required": true,
+      "evidence_ids": [
+        "EVID-CERT-001",
+        "EVID-POLICE-001"
+      ],
+      "authoritative_source_urls": [
+        "https://www.cert.gov.lk/contact/",
+        "https://www.police.lk/index.php/contact-us"
+      ],
+      "verified_at": "2026-11-28",
+      "review_due_at": "2027-05-28",
+      "limitations": "Sri Lanka CERT handles technical domain takedown; Sri Lanka Police handles criminal investigation.",
+      "version": "1.0.0"
+    }
+  ]
+}

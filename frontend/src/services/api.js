@@ -199,3 +199,116 @@ export async function scanURL(url, claimedService = null, claimedPaymentMethod =
     clearTimeout(timer)
   }
 }
+
+// ---------------------------------------------------------------------------
+// Phase 4: Recovery Agent API Endpoints
+// ---------------------------------------------------------------------------
+
+/**
+ * Creates a temporary recovery session.
+ * @param {object} params - Intake session parameters
+ * @returns {Promise<object>} Session state
+ */
+export async function createRecoverySession(params = {}) {
+  const response = await fetch(`${API_BASE_URL}/api/v1/recovery/sessions`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(params),
+  })
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({}))
+    throw new Error(err.detail || `Failed to create recovery session (${response.status})`)
+  }
+  return await response.json()
+}
+
+/**
+ * Retrieves the state of an active recovery session.
+ * @param {string} sessionId
+ * @returns {Promise<object>} Session state
+ */
+export async function getRecoverySession(sessionId) {
+  const response = await fetch(`${API_BASE_URL}/api/v1/recovery/sessions/${sessionId}`, {
+    method: 'GET',
+    headers: { 'Accept': 'application/json' },
+  })
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({}))
+    throw new Error(err.detail || `Session not found (${response.status})`)
+  }
+  return await response.json()
+}
+
+/**
+ * Submits structured exposure answers and compiles a recovery plan.
+ * @param {string} sessionId
+ * @param {object} payload - Exposure answers
+ * @returns {Promise<object>} Updated session state
+ */
+export async function submitExposureAssessment(sessionId, payload) {
+  const response = await fetch(`${API_BASE_URL}/api/v1/recovery/sessions/${sessionId}/assessment`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({}))
+    throw new Error(err.detail || `Assessment submission failed (${response.status})`)
+  }
+  return await response.json()
+}
+
+/**
+ * Submits task completion, blocked feedback, or new situational updates.
+ * @param {string} sessionId
+ * @param {object} payload - Task feedback payload
+ * @returns {Promise<object>} Updated session state
+ */
+export async function submitTaskFeedback(sessionId, payload) {
+  const response = await fetch(`${API_BASE_URL}/api/v1/recovery/sessions/${sessionId}/feedback`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({}))
+    throw new Error(err.detail || `Feedback submission failed (${response.status})`)
+  }
+  return await response.json()
+}
+
+/**
+ * Deletes an active recovery session from memory.
+ * @param {string} sessionId
+ * @returns {Promise<boolean>}
+ */
+export async function deleteRecoverySession(sessionId) {
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/v1/recovery/sessions/${sessionId}`, {
+      method: 'DELETE',
+    })
+    return response.ok || response.status === 204
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Checks recovery engine readiness and playbook knowledge base status.
+ * @returns {Promise<{ready: boolean, data?: object, error?: string}>}
+ */
+export async function getRecoveryStatus() {
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/v1/recovery/status`, {
+      method: 'GET',
+      headers: { 'Accept': 'application/json' },
+    })
+    if (!response.ok) {
+      return { ready: false, data: null, error: `Recovery status ${response.status}` }
+    }
+    const data = await response.json()
+    return { ready: data.ready === true, data, error: null }
+  } catch {
+    return { ready: false, data: null, error: 'Recovery engine offline' }
+  }
+}

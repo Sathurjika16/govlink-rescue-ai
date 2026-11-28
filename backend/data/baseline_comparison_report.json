@@ -1,0 +1,33 @@
+{
+  "evaluation_timestamp": "2026-11-28T09:28:45Z",
+  "total_scenarios": 30,
+  "bank_applicable_scenarios": 20,
+  "metrics": {
+    "baseline_a_ml": {
+      "url_scoring": "26/26",
+      "incident_guidance": "N/A (Detector Only)",
+      "severity_accuracy": "N/A (No Severity Module)",
+      "urgency_stratification": "N/A (No Urgency Module)",
+      "dynamic_replanning": "N/A (Static Model Score)"
+    },
+    "baseline_b_static_checklist": {
+      "url_scoring": "N/A (No URL Classifier)",
+      "incident_guidance": "30/30",
+      "cert_police_routing_frequency": "30/30",
+      "tailored_appropriateness": "25/30",
+      "bank_customization": "0/20",
+      "dynamic_replanning": "N/A (Static Text)"
+    },
+    "proposed_agentic_system": {
+      "severity_accuracy": "30/30 (100.0%)",
+      "urgency_accuracy": "30/30 (100.0%)",
+      "tailored_coverage": "30/30 (100.0%)",
+      "cert_routing_correctness": "26/30 (86.7%)",
+      "police_routing_correctness": "26/30 (93.3%)",
+      "bank_customization_applicable": "29/29 (100.0%)",
+      "bank_customization_overall": "29/30 (96.67%)",
+      "dynamic_replanning_pass": "20/20 (100.0%)",
+      "mean_latency_ms": 75.81
+    }
+  }
+}

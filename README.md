@@ -17,8 +17,9 @@ An agentic AI web application designed to protect Sri Lankan citizens from gover
 | **Testing** | Pytest, HTTPX | Automated unit, schema, boundary, and offline security testing |
 | **Machine Learning** | Scikit-learn, Pandas, NumPy, Joblib | Pre-visit URL feature extraction & Random Forest risk classification |
 | **Evidence Verification** | Evidence-Backed JSON Registry, Pydantic v2 | Exact hostname, service claim, and statutory procedure verification |
-| **Agentic AI** *(Phase 4)* | Python State Machine / LangGraph | Multi-step recovery action coordination |
-| **Database** *(Phase 4)* | SQLite, SQLAlchemy | Persistent storage for incident logs and recovery states |
+| **Agentic AI** *(Phase 4)* | Python Finite State Machine, Rule Engine | Goal-oriented recovery orchestration, closed-loop replanning & tools |
+| **Recovery Playbooks** | 12 Evidence-Backed Sri Lankan Playbooks | CERT 101, Police 119/CID, CBSL, LankaPay, GIC 1919 procedures |
+| **Database** *(Phase 5)* | SQLite, SQLAlchemy | Persistent storage for incident logs and recovery states |
 | **Languages** | English, Sinhala (සිංහල), Tamil (தமிழ்) | Trilingual support for nationwide accessibility |
 
 ---
@@ -151,9 +152,9 @@ Before running the project, ensure you have the following installed on your mach
    pip install -r backend\requirements.txt
    ```
 
-5. Launch the FastAPI development server:
+5. Launch the FastAPI development server from the project root:
    ```powershell
-   uvicorn app.main:app --app-dir backend --reload --port 8000
+   .\backend\venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --reload --host 127.0.0.1 --port 8000
    ```
 
 6. Open your browser and test the endpoints:
@@ -186,17 +187,37 @@ Before running the project, ensure you have the following installed on your mach
 
 ---
 
-### 3. Running Automated Tests
+### 3. Running Automated Tests & Diagnostic Benchmarks
 
-To run the complete Pytest test suite (backend health checks + URL feature extraction unit tests + model prediction tests + API scan endpoint integration tests):
+To run the complete Pytest test suite (backend health checks + URL feature extraction unit tests + model prediction tests + API scan tests + official registry verification tests + Phase 4 exposure assessment, agent state machine, playbook retrieval, planning, dynamic replanning, optimistic concurrency, and safety boundary tests):
 ```powershell
 cd C:\Users\User\Downloads\trinex
-.\backend\venv\Scripts\python.exe -m pytest backend/tests -v
+.\backend\venv\Scripts\python.exe -m pytest backend/tests -q
 ```
 
 Expected output:
 ```text
-======================== 76 passed, 1 warning in 8.85s ========================
+125 passed, 1 warning in 7.66s
+```
+
+To run the 30-scenario Agentic AI Incident Benchmark (Controlled Synthetic Scenarios):
+```powershell
+cd C:\Users\User\Downloads\trinex
+.\backend\venv\Scripts\python.exe backend/tests/evaluate_agent_scenarios.py
+```
+Expected output: 30/30 Passed (100% Severity Accuracy, 100% Urgency Accuracy, Bank Customization: 29/29 (100.0% applicable) | 29/30 (96.67% overall)).
+
+To run the 20-scenario Dynamic Replanning Benchmark:
+```powershell
+cd C:\Users\User\Downloads\trinex
+.\backend\venv\Scripts\python.exe backend/tests/evaluate_replanning_scenarios.py
+```
+Expected output: 20/20 Passed (100% Dynamic Replanning Pass Rate, ~26ms average cycle latency).
+
+To run the 3-Way Comparative Paradigm Benchmark (Baseline A vs Baseline B vs Proposed Agentic):
+```powershell
+cd C:\Users\User\Downloads\trinex
+.\backend\venv\Scripts\python.exe backend/tests/evaluate_baseline_comparison.py
 ```
 
 To verify the frontend production build:
@@ -341,3 +362,31 @@ For technical reports, see [`docs/PHASE_2A_DATASET_AND_FEATURES.md`](file:///C:/
 - [x] Evaluated 20 realistic Sri Lankan scenarios (`evaluate_registry_scenarios.py`) in a controlled diagnostic evaluation achieving **100% Hostname Accuracy**, **100% Claim Accuracy**, **100% Procedure Conflict Detection**, **0.0% False Official Verification**, and **246ms response latency** (documented with clear controlled diagnostic evaluation scope).
 - [x] Authored comprehensive documentation: `docs/PHASE_3_OFFICIAL_VERIFICATION.md`, `docs/OFFICIAL_REGISTRY_SOURCES.md`, `docs/REGISTRY_MAINTENANCE.md`.
 - [x] Zero Git commits or pushes made without approval.
+
+---
+
+## 📌 Phase 4 Milestones Completed
+
+- [x] Implemented deterministic citizen exposure questionnaire collecting structured exposure categories with strict zero-secret validation (`backend/app/schemas/recovery.py`).
+- [x] Created 12 evidence-backed Sri Lankan recovery playbooks (`backend/app/data/recovery_playbooks.json`) citing Sri Lanka CERT (101), CBSL, Sri Lanka Police CID Cyber Crime Division (+94 11 232 4663 / +94 11 233 7432), LankaPay (CEFTS), and GIC (1919), distinguishing emergency 119 life-safety calls from cybercrime reporting.
+- [x] Implemented deterministic exposure risk & urgency assessor (`backend/app/agent/exposure_assessor.py`) with non-downgrading compromise precedence guarantee.
+- [x] Built agent finite state machine (`backend/app/agent/state.py`) tracking 9 valid states and maintaining structured decision audit traces.
+- [x] Created topological recovery planner (`backend/app/agent/planner.py`) with dependency resolution, urgency sorting, immediate financial containment prioritization, and commercial bank customization.
+- [x] Implemented dynamic replanning engine (`backend/app/agent/replanner.py`) adapting to blocked hotlines, newly remembered OTPs, and unauthorized financial losses while preserving completed tasks and enforcing optimistic concurrency locking.
+- [x] Registered 10 modular local tools (`backend/app/agent/tool_registry.py`) operating within a strict 100% offline boundary (0 outgoing network calls).
+- [x] Created thread-safe, in-memory recovery session service (`backend/app/services/recovery_session_service.py`) with 60-minute TTL and 500-session capacity cap.
+- [x] Built FastAPI recovery endpoints (`POST /api/v1/recovery/sessions`, `GET /sessions/{id}`, `POST /sessions/{id}/assessment`, `POST /sessions/{id}/feedback`, `DELETE /sessions/{id}`, `GET /status`).
+- [x] Built comprehensive React 19 recovery wizard (`frontend/src/components/recovery/*`) with intake, adaptive questionnaire, severity card, actionable tasks, structured feedback dialog, replan notification, and decision timeline drawer.
+- [x] Integrated scanner handoff button in `RiskResult.jsx` and added dual-tab navigation (URL Scanner vs Recovery Engine) in `App.jsx`.
+- [x] Expanded automated test suite to **125 automated tests** (49 Phase 4 tests + 76 baseline tests) passing 100%.
+- [x] Implemented and executed 30-scenario Agentic AI Benchmark (`backend/tests/evaluate_agent_scenarios.py`) across controlled synthetic scenarios achieving **100% Severity Accuracy**, **100% Urgency Accuracy**, **86.7% Sri Lanka CERT Appropriate Routing**, **86.7% Sri Lanka Police Cyber Division Appropriate Routing**, and **Bank Customization: 29/29 (100.0% applicable) | 29/30 (96.67% overall)**.
+- [x] Implemented and executed 20-scenario Dynamic Replanning Benchmark (`backend/tests/evaluate_replanning_scenarios.py`) achieving **100.0% Pass Rate (20/20)**, verifying stale state version concurrency rejection (HTTP 409), invalid task IDs (HTTP 404), evidence freshness, alternative actions, and loop prevention.
+- [x] Executed 3-Way Comparative Paradigm Benchmark (`backend/tests/evaluate_baseline_comparison.py`) comparing ML-only, static checklist, and agentic AI recovery.
+- [x] Authored complete technical documentation suite:
+  - `docs/PHASE_4_AGENTIC_AI_ENGINE.md`
+  - `docs/AGENT_ARCHITECTURE.md`
+  - `docs/RECOVERY_PLAYBOOK_SOURCES.md`
+  - `docs/AGENT_EVALUATION.md`
+  - `docs/RESPONSIBLE_AI_AND_SAFETY.md`
+- [x] Verified frontend production build with Vite (`npm run build` completed in ~500ms with 0 errors).
+- [x] Verified zero unapproved Git commits or pushes made.

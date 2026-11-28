@@ -11,8 +11,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.api.v1.health import router as health_router
 from app.api.v1.scan import router as scan_router
+from app.api.v1.recovery import router as recovery_router
 from app.services.phishing_service import get_phishing_service
 from app.services.official_registry import get_official_registry_service
+from app.services.recovery_playbook_service import get_recovery_playbook_service
 
 logger = logging.getLogger("govlink.main")
 
@@ -41,6 +43,16 @@ async def lifespan(app: FastAPI):
         )
     else:
         logger.warning("Official registry failed to load; will report unavailable status.")
+
+    # 3. Pre-warm Recovery Playbooks Knowledge Base
+    pb_service = get_recovery_playbook_service()
+    if pb_service.is_ready:
+        logger.info(
+            "Recovery playbooks pre-warmed: %d playbooks indexed.",
+            len(pb_service.get_all_playbooks()),
+        )
+    else:
+        logger.warning("Recovery playbooks failed to load; will report unavailable status.")
 
     yield
     logger.info("Shutting down GovLink Rescue AI backend services...")
@@ -87,6 +99,7 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 # Register API v1 Routers
 app.include_router(health_router, prefix=settings.API_V1_STR)
 app.include_router(scan_router, prefix=settings.API_V1_STR)
+app.include_router(recovery_router, prefix=settings.API_V1_STR)
 
 # Convenience root health check
 app.include_router(health_router, prefix="")

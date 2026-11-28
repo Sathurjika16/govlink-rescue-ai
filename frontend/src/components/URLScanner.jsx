@@ -9,7 +9,7 @@ import ServiceClaimSelector from './ServiceClaimSelector'
  * - Protects against duplicate concurrent requests
  * - Never opens or connects to suspicious URLs
  */
-export default function URLScanner() {
+export default function URLScanner({ onStartRecovery }) {
   const [url, setUrl] = useState('')
   const [claimedService, setClaimedService] = useState('')
   const [claimedPaymentMethod, setClaimedPaymentMethod] = useState('')
@@ -100,7 +100,7 @@ export default function URLScanner() {
     <section aria-labelledby="scanner-heading" className="space-y-6">
       {/* If result is ready, display the RiskResult card */}
       {result ? (
-        <RiskResult result={result} onReset={handleReset} />
+        <RiskResult result={result} onReset={handleReset} onStartRecovery={onStartRecovery} />
       ) : (
         /* Active Scanner Input Card */
         <div className="bg-slate-900/90 border border-slate-800 rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 shadow-xl relative overflow-hidden">
