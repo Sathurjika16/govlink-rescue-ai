@@ -1,0 +1,319 @@
+{
+  "metadata": {
+    "registry_version": "1.0.0",
+    "last_updated": "2026-11-28",
+    "verified_records_count": 6,
+    "registry_scope": "Official Sri Lankan Government Services focusing on GovPay, Sri Lanka Police traffic fines, ICTA, Sri Lanka CERT, GIC, and Department of Motor Traffic.",
+    "data_source_policy": "Authoritative primary Sri Lankan government sources, statutory notices, Central Bank circulars, and official gazettes only. Third-party directories, blogs, and unverified user submissions are strictly excluded."
+  },
+  "services": [
+    {
+      "service_id": "govpay_traffic_fines",
+      "service_name": "GovPay Electronic Government Payment Platform - Traffic Fine Pilot",
+      "organisation": "LankaPay (Pvt) Ltd in collaboration with Information and Communication Technology Agency (ICTA), Sri Lanka Police, and Central Bank of Sri Lanka",
+      "category": "Payment Gateway & Traffic Fine Settlement",
+      "description": "National electronic payment platform facilitating digital payment of Sri Lankan traffic spot fines, judicial payments, and departmental fees.",
+      "verified_hostnames": [
+        "govpay.lk",
+        "www.govpay.lk",
+        "lankapay.net",
+        "www.lankapay.net"
+      ],
+      "approved_service_paths": [
+        "/",
+        "/pay",
+        "/traffic-fines",
+        "/products/govpay"
+      ],
+      "supported_payment_methods": [
+        "lankapay",
+        "participating_commercial_bank_app",
+        "internet_banking",
+        "post_office_counter",
+        "divisional_secretariat_counter"
+      ],
+      "unsupported_fraudulent_methods": [
+        "cryptocurrency",
+        "personal_bank_transfer",
+        "gift_cards",
+        "whatsapp_direct_payment",
+        "unsolicited_sms_credit_card_forms"
+      ],
+      "official_procedure": "Spot fines issued by Sri Lanka Police carry a mandatory 14-day statutory grace period under the Motor Traffic Act. Citizens can settle fines digitally via GovPay or participating banking apps using the serial number of the spot fine notice, or physically at any Post Office counter or Divisional Secretariat. Official police advisories note that spot fines are not collected via unsolicited SMS payment links demanding immediate transfer.",
+      "official_contact_channels": {
+        "emergency": null,
+        "general_inquiries": "+94 11 235 6900",
+        "cyber_incident_reporting": null,
+        "email": "helpdesk@lankapay.net",
+        "national_citizen_hotline": "1919"
+      },
+      "evidence": [
+        {
+          "evidence_id": "EVID-GOVPAY-001",
+          "source_url": "https://www.lankapay.net/products-and-services/government-payments-govpay/",
+          "source_title": "LankaPay Official GovPay Platform Description",
+          "supporting_statement": "GovPay operates as Sri Lanka's national payment network gateway connecting commercial banking customers directly to government departments, including the electronic settlement of police spot fines.",
+          "publication_date": "2024-01-15",
+          "verified_at": "2026-11-28",
+          "review_due_at": "2027-05-28",
+          "verification_status": "verified",
+          "limitations": "Online traffic fine payment is active as a pilot roll-out across Western Province and participating police jurisdictions; physical payment at Post Offices remains universal islandwide."
+        },
+        {
+          "evidence_id": "EVID-GOVPAY-002",
+          "source_url": "https://www.cbsl.gov.lk/en/payments/national-payment-system",
+          "source_title": "Central Bank of Sri Lanka National Payment System Oversight",
+          "supporting_statement": "LankaPay (LankaClear) is regulated by the Central Bank of Sri Lanka to operate national payment switches including GovPay.",
+          "publication_date": "2023-11-10",
+          "verified_at": "2026-11-28",
+          "review_due_at": "2027-05-28",
+          "verification_status": "verified",
+          "limitations": null
+        }
+      ],
+      "verification_state": "verified",
+      "limitations": "Digital traffic fine payment pilot is currently operational in designated police divisions and requires a valid physical spot fine notice serial number.",
+      "supported_languages": ["en", "si", "ta"]
+    },
+    {
+      "service_id": "sl_police_portal",
+      "service_name": "Sri Lanka Police Official Portal & Traffic Division",
+      "organisation": "Sri Lanka Police (Department of Police)",
+      "category": "Law Enforcement & Public Safety",
+      "description": "Official Sri Lanka Police information portal providing spot fine guidelines, clearance certificates, contact directories, and emergency reporting.",
+      "verified_hostnames": [
+        "police.lk",
+        "www.police.lk"
+      ],
+      "approved_service_paths": [
+        "/",
+        "/index.php",
+        "/traffic-division"
+      ],
+      "supported_payment_methods": [
+        "post_office_counter",
+        "divisional_secretariat_counter",
+        "govpay_verified_gateway"
+      ],
+      "unsupported_fraudulent_methods": [
+        "cryptocurrency",
+        "personal_bank_transfer",
+        "gift_cards",
+        "telegram_whatsapp_transfer"
+      ],
+      "official_procedure": "Under the Motor Traffic Act, drivers issued a physical spot fine have a 14-day statutory period to make payment at any post office islandwide or via authorized government gateways before court summons are issued. According to official police guidelines, officers do not accept roadside cash payments for spot fines or issue unsolicited SMS messages with links threatening immediate arrest.",
+      "official_contact_channels": {
+        "emergency": "119",
+        "general_inquiries": "+94 11 242 1111",
+        "cyber_incident_reporting": "+94 11 232 4663",
+        "email": "tele.branch@police.lk",
+        "national_citizen_hotline": "1919"
+      },
+      "evidence": [
+        {
+          "evidence_id": "EVID-POLICE-001",
+          "source_url": "https://www.police.lk/",
+          "source_title": "Sri Lanka Police Official Web Portal",
+          "supporting_statement": "Official web portal of the Sri Lanka Police Department under the Ministry of Public Security.",
+          "publication_date": "2024-03-01",
+          "verified_at": "2026-11-28",
+          "review_due_at": "2027-05-28",
+          "verification_status": "verified",
+          "limitations": "police.lk provides official announcements, administrative guidelines, and police station directories; it does NOT directly host an internal payment processing merchant gateway without redirecting to GovPay."
+        }
+      ],
+      "verification_state": "verified",
+      "limitations": "The police.lk portal is primarily an informational and administrative resource. Payments are settled through Post Offices or GovPay.",
+      "supported_languages": ["en", "si", "ta"]
+    },
+    {
+      "service_id": "sl_cert_cyber_reporting",
+      "service_name": "Sri Lanka CERT|CC Cyber Incident Reporting",
+      "organisation": "Sri Lanka Computer Emergency Readiness Team (Sri Lanka CERT)",
+      "category": "Cybersecurity & Incident Response",
+      "description": "National cybersecurity focal point handling incident response, phishing complaints, online scam alerts, and coordination with domain registrars.",
+      "verified_hostnames": [
+        "cert.gov.lk",
+        "www.cert.gov.lk"
+      ],
+      "approved_service_paths": [
+        "/",
+        "/report-incident",
+        "/advisories"
+      ],
+      "supported_payment_methods": [
+        "not_applicable"
+      ],
+      "unsupported_fraudulent_methods": [
+        "any_payment_request"
+      ],
+      "official_procedure": "Sri Lanka CERT provides incident response and advisory services as a national public service. Documented CERT guidelines confirm that incident reporting is free of charge and CERT does not solicit fees, passwords, or banking credentials to investigate scam reports.",
+      "official_contact_channels": {
+        "emergency": null,
+        "general_inquiries": "+94 11 269 1692",
+        "cyber_incident_reporting": "101",
+        "email": "report@cert.gov.lk",
+        "national_citizen_hotline": "1919"
+      },
+      "evidence": [
+        {
+          "evidence_id": "EVID-CERT-001",
+          "source_url": "https://www.cert.gov.lk/",
+          "source_title": "Sri Lanka CERT Official Incident Response Portal",
+          "supporting_statement": "National centre for cyber security established by ICTA to handle cyber security incidents and public phishing advisories.",
+          "publication_date": "2024-02-18",
+          "verified_at": "2026-11-28",
+          "review_due_at": "2027-05-28",
+          "verification_status": "verified",
+          "limitations": null
+        }
+      ],
+      "verification_state": "verified",
+      "limitations": "Sri Lanka CERT is an incident response and coordination agency, not a law enforcement arresting body.",
+      "supported_languages": ["en", "si", "ta"]
+    },
+    {
+      "service_id": "icta_portal",
+      "service_name": "Information and Communication Technology Agency of Sri Lanka (ICTA)",
+      "organisation": "Information and Communication Technology Agency of Sri Lanka",
+      "category": "Digital Government Infrastructure",
+      "description": "Apex government body for ICT policy implementation, digital infrastructure, and digital public service integration including Lanka Government Cloud (LGC).",
+      "verified_hostnames": [
+        "icta.lk",
+        "www.icta.lk"
+      ],
+      "approved_service_paths": [
+        "/",
+        "/programmes",
+        "/initiatives"
+      ],
+      "supported_payment_methods": [
+        "not_applicable"
+      ],
+      "unsupported_fraudulent_methods": [
+        "any_payment_request"
+      ],
+      "official_procedure": "ICTA provides administrative and technological oversight of national digital services. ICTA does not collect consumer traffic fines or bill citizens directly.",
+      "official_contact_channels": {
+        "emergency": null,
+        "general_inquiries": "+94 11 236 9099",
+        "cyber_incident_reporting": null,
+        "email": "info@icta.lk",
+        "national_citizen_hotline": "1919"
+      },
+      "evidence": [
+        {
+          "evidence_id": "EVID-ICTA-001",
+          "source_url": "https://www.icta.lk/",
+          "source_title": "Information and Communication Technology Agency of Sri Lanka",
+          "supporting_statement": "Official government agency responsible for implementing digital infrastructure and government payment gateways in Sri Lanka.",
+          "publication_date": "2024-01-20",
+          "verified_at": "2026-11-28",
+          "review_due_at": "2027-05-28",
+          "verification_status": "verified",
+          "limitations": null
+        }
+      ],
+      "verification_state": "verified",
+      "limitations": "ICTA does not operate consumer fee collection portals directly.",
+      "supported_languages": ["en", "si", "ta"]
+    },
+    {
+      "service_id": "gic_citizen_services",
+      "service_name": "Government Information Centre (GIC) - 1919 Citizen Directory",
+      "organisation": "Information and Communication Technology Agency (ICTA) & Ministry of Digital Economy",
+      "category": "Citizen Information & Public Directory",
+      "description": "Comprehensive trilingual citizen portal and call centre (1919) providing official statutory procedures, contact details, and requirements for 1,200+ public services.",
+      "verified_hostnames": [
+        "gic.gov.lk",
+        "www.gic.gov.lk"
+      ],
+      "approved_service_paths": [
+        "/",
+        "/gic/"
+      ],
+      "supported_payment_methods": [
+        "not_applicable"
+      ],
+      "unsupported_fraudulent_methods": [
+        "any_payment_request"
+      ],
+      "official_procedure": "GIC is an informational directory and public helpline. Citizens can dial 1919 from any Sri Lankan phone network to verify official government offices, contact numbers, and legitimate statutory procedures. GIC operates purely as an information clearinghouse and does not process payments or collect financial credentials.",
+      "official_contact_channels": {
+        "emergency": null,
+        "general_inquiries": "1919",
+        "cyber_incident_reporting": null,
+        "email": "info@gic.gov.lk",
+        "national_citizen_hotline": "1919"
+      },
+      "evidence": [
+        {
+          "evidence_id": "EVID-GIC-001",
+          "source_url": "https://gic.gov.lk/gic/",
+          "source_title": "Government Information Centre Sri Lanka",
+          "supporting_statement": "Official Sri Lankan Government Information Centre directory maintained under ICTA for citizen guidance.",
+          "publication_date": "2024-02-10",
+          "verified_at": "2026-11-28",
+          "review_due_at": "2027-05-28",
+          "verification_status": "verified",
+          "limitations": "GIC provides information on procedures and forms; it does not process financial transactions."
+        }
+      ],
+      "verification_state": "verified",
+      "limitations": "Informational only; no payment processing.",
+      "supported_languages": ["en", "si", "ta"]
+    },
+    {
+      "service_id": "dmt_vehicle_services",
+      "service_name": "Department of Motor Traffic (DMT) Official Portal",
+      "organisation": "Department of Motor Traffic, Ministry of Transport",
+      "category": "Vehicle Registration & Driver Licensing",
+      "description": "Official department handling vehicle registration, revenue licensing appointments, and driving license renewals.",
+      "verified_hostnames": [
+        "dmt.gov.lk",
+        "www.dmt.gov.lk",
+        "eservices.dmt.gov.lk"
+      ],
+      "approved_service_paths": [
+        "/",
+        "/index.php",
+        "/eservices"
+      ],
+      "supported_payment_methods": [
+        "dmt_district_office_counter",
+        "divisional_secretariat_counter",
+        "govpay_verified_gateway"
+      ],
+      "unsupported_fraudulent_methods": [
+        "cryptocurrency",
+        "personal_bank_transfer",
+        "gift_cards",
+        "unsolicited_sms_credit_card_forms"
+      ],
+      "official_procedure": "Citizens book appointments and check vehicle records via official DMT portals. Revenue license payments are made at Divisional Secretariats or authorized government revenue gateways.",
+      "official_contact_channels": {
+        "emergency": null,
+        "general_inquiries": "+94 11 269 4331",
+        "cyber_incident_reporting": null,
+        "email": "info@dmt.gov.lk",
+        "national_citizen_hotline": "1919"
+      },
+      "evidence": [
+        {
+          "evidence_id": "EVID-DMT-001",
+          "source_url": "https://dmt.gov.lk/",
+          "source_title": "Department of Motor Traffic Sri Lanka",
+          "supporting_statement": "Official web portal of the Department of Motor Traffic for citizen appointments and vehicle administration.",
+          "publication_date": "2024-01-25",
+          "verified_at": "2026-11-28",
+          "review_due_at": "2027-05-28",
+          "verification_status": "verified",
+          "limitations": null
+        }
+      ],
+      "verification_state": "verified",
+      "limitations": "Online appointments and service availability are subject to regional DMT office hours and quotas.",
+      "supported_languages": ["en", "si", "ta"]
+    }
+  ]
+}

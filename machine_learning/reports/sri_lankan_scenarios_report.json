@@ -1,0 +1,188 @@
+[
+  {
+    "category": "Verified Official Portal",
+    "url": "https://www.gov.lk",
+    "description": "Primary Sri Lankan Government Web Portal.",
+    "expected_risk": "LOW",
+    "predicted_risk": "LOW",
+    "phishing_probability": 0.0888,
+    "classification": "legitimate",
+    "contributing_factors": []
+  },
+  {
+    "category": "Verified Official Portal",
+    "url": "https://gic.gov.lk/gic/",
+    "description": "Government Information Centre (GIC) portal.",
+    "expected_risk": "LOW",
+    "predicted_risk": "HIGH",
+    "phishing_probability": 0.9998,
+    "classification": "phishing",
+    "contributing_factors": []
+  },
+  {
+    "category": "Verified Official Portal",
+    "url": "https://dmt.gov.lk",
+    "description": "Department of Motor Traffic (DMT) official site.",
+    "expected_risk": "LOW",
+    "predicted_risk": "LOW",
+    "phishing_probability": 0.0888,
+    "classification": "legitimate",
+    "contributing_factors": []
+  },
+  {
+    "category": "Verified Official Portal",
+    "url": "https://www.police.lk",
+    "description": "Official Sri Lanka Police website.",
+    "expected_risk": "LOW",
+    "predicted_risk": "LOW",
+    "phishing_probability": 0.0406,
+    "classification": "legitimate",
+    "contributing_factors": [
+      "Contains 1 high-risk impersonation keyword(s)."
+    ]
+  },
+  {
+    "category": "Verified Official Portal",
+    "url": "https://eservices.railway.gov.lk",
+    "description": "Sri Lanka Railways online seat reservation.",
+    "expected_risk": "LOW",
+    "predicted_risk": "LOW",
+    "phishing_probability": 0.0211,
+    "classification": "legitimate",
+    "contributing_factors": []
+  },
+  {
+    "category": "GovPay Impersonation Scam",
+    "url": "http://govpay-trafficfines-online.com/pay",
+    "description": "Fake GovPay fine payment domain using plain HTTP and keywords.",
+    "expected_risk": "HIGH",
+    "predicted_risk": "HIGH",
+    "phishing_probability": 1.0,
+    "classification": "phishing",
+    "contributing_factors": [
+      "Contains 3 high-risk impersonation keyword(s).",
+      "Insecure plain HTTP connection."
+    ]
+  },
+  {
+    "category": "GovPay Impersonation Scam",
+    "url": "http://govpay.lk.fine-portal.xyz/verify?user=7482",
+    "description": "Deceptive subdomain mimicking govpay.lk on .xyz TLD.",
+    "expected_risk": "HIGH",
+    "predicted_risk": "HIGH",
+    "phishing_probability": 1.0,
+    "classification": "phishing",
+    "contributing_factors": [
+      "Contains 4 high-risk impersonation keyword(s).",
+      "Insecure plain HTTP connection."
+    ]
+  },
+  {
+    "category": "Traffic Fine Scam Notice",
+    "url": "http://srilanka-police-fine-settlement.info/notice?id=94827",
+    "description": "SMS phishing link claiming urgent traffic penalty settlement.",
+    "expected_risk": "HIGH",
+    "predicted_risk": "HIGH",
+    "phishing_probability": 1.0,
+    "classification": "phishing",
+    "contributing_factors": [
+      "Contains 2 high-risk impersonation keyword(s).",
+      "Insecure plain HTTP connection."
+    ]
+  },
+  {
+    "category": "Lookalike Subdomain",
+    "url": "http://dmt.gov.lk.penalty-verify.net/login",
+    "description": "Lookalike hostname using official DMT prefix on attacker domain.",
+    "expected_risk": "HIGH",
+    "predicted_risk": "HIGH",
+    "phishing_probability": 1.0,
+    "classification": "phishing",
+    "contributing_factors": [
+      "Contains 2 high-risk impersonation keyword(s).",
+      "Insecure plain HTTP connection.",
+      "Excessive subdomain depth; common in brand spoofing."
+    ]
+  },
+  {
+    "category": "Misleading Subdomain",
+    "url": "http://govpay.lk.free-cloud-host.org/payment/confirm",
+    "description": "Phishing kit hosted on third-party cloud subdomain.",
+    "expected_risk": "HIGH",
+    "predicted_risk": "HIGH",
+    "phishing_probability": 1.0,
+    "classification": "phishing",
+    "contributing_factors": [
+      "Contains 2 high-risk impersonation keyword(s).",
+      "Insecure plain HTTP connection."
+    ]
+  },
+  {
+    "category": "IP Address Hostname",
+    "url": "http://192.0.2.45/govpay/payment",
+    "description": "Direct RFC 5737 IP address used for fraudulent payment landing page.",
+    "expected_risk": "HIGH",
+    "predicted_risk": "HIGH",
+    "phishing_probability": 1.0,
+    "classification": "phishing",
+    "contributing_factors": [
+      "Hostname is a raw IP address instead of an official domain.",
+      "Contains 1 high-risk impersonation keyword(s).",
+      "Insecure plain HTTP connection."
+    ]
+  },
+  {
+    "category": "Obfuscated / Long URL",
+    "url": "http://govpay.service.verify-fine.lk.secureserver-notice.com/action/update/session?token=847294829482&redirect=https%3A%2F%2Fgov.lk",
+    "description": "Excessively long URL with multiple dots, hyphens, and redirect parameters.",
+    "expected_risk": "HIGH",
+    "predicted_risk": "HIGH",
+    "phishing_probability": 1.0,
+    "classification": "phishing",
+    "contributing_factors": [
+      "Contains 5 high-risk impersonation keyword(s).",
+      "Insecure plain HTTP connection.",
+      "Excessive subdomain depth; common in brand spoofing.",
+      "Unusually long URL (131 characters)."
+    ]
+  },
+  {
+    "category": "Punycode Homograph",
+    "url": "http://xn--g0v-ppa.example.com/portal/fine",
+    "description": "Punycode lookalike simulating 'gov' via IDN encoding.",
+    "expected_risk": "HIGH",
+    "predicted_risk": "HIGH",
+    "phishing_probability": 1.0,
+    "classification": "phishing",
+    "contributing_factors": [
+      "Contains 2 high-risk impersonation keyword(s).",
+      "Punycode (xn--) detected; possible lookalike / homoglyph attack.",
+      "Insecure plain HTTP connection."
+    ]
+  },
+  {
+    "category": "Percent-Encoded URL",
+    "url": "http://traffic-fine.example.com/%20%2F%3Flogin%3Dtrue%26verify%3D1",
+    "description": "Percent-encoded keyword parameter sequence.",
+    "expected_risk": "HIGH",
+    "predicted_risk": "HIGH",
+    "phishing_probability": 1.0,
+    "classification": "phishing",
+    "contributing_factors": [
+      "Contains 4 high-risk impersonation keyword(s).",
+      "Insecure plain HTTP connection."
+    ]
+  },
+  {
+    "category": "Official Service with Non-Standard Port",
+    "url": "https://www.treasury.gov.lk:8443/customs-clearance",
+    "description": "Official government portal using an explicit administration port.",
+    "expected_risk": "SUSPICIOUS",
+    "predicted_risk": "HIGH",
+    "phishing_probability": 1.0,
+    "classification": "phishing",
+    "contributing_factors": [
+      "Non-standard explicit port specified in URL."
+    ]
+  }
+]

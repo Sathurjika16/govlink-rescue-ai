@@ -1,0 +1,129 @@
+{
+  "model_name": "GovLink Rescue AI - Phishing URL Detector",
+  "model_type": "RandomForestClassifier",
+  "version": "1.0.0",
+  "training_date": "2026-11-28T02:48:04Z",
+  "dataset": {
+    "name": "PhiUSIIL Phishing URL Dataset",
+    "uci_id": 967,
+    "total_samples": 235370,
+    "train_samples": 164591,
+    "val_samples": 38467,
+    "test_samples": 32312,
+    "domain_group_count": 175509,
+    "splitting_method": "GroupShuffleSplit on domain_group (zero domain leakage)"
+  },
+  "feature_specification": {
+    "feature_count": 18,
+    "feature_names": [
+      "url_length",
+      "hostname_length",
+      "path_length",
+      "query_length",
+      "num_dots",
+      "num_hyphens",
+      "num_digits",
+      "num_subdomains",
+      "num_special_chars",
+      "digit_ratio",
+      "is_ip_address",
+      "has_https",
+      "has_explicit_port",
+      "has_user_info",
+      "num_query_params",
+      "has_url_encoding",
+      "has_punycode",
+      "suspicious_keyword_count"
+    ],
+    "feature_order": [
+      "url_length",
+      "hostname_length",
+      "path_length",
+      "query_length",
+      "num_dots",
+      "num_hyphens",
+      "num_digits",
+      "num_subdomains",
+      "num_special_chars",
+      "digit_ratio",
+      "is_ip_address",
+      "has_https",
+      "has_explicit_port",
+      "has_user_info",
+      "num_query_params",
+      "has_url_encoding",
+      "has_punycode",
+      "suspicious_keyword_count"
+    ],
+    "extractor_class": "URLFeatureExtractor",
+    "offline_guarantee": "suffix_list_urls=None; zero network requests"
+  },
+  "label_mapping": {
+    "0": "legitimate",
+    "1": "phishing"
+  },
+  "phishing_class_index": 1,
+  "risk_thresholds": {
+    "tau_low": 0.25,
+    "tau_high": 0.7,
+    "definitions": {
+      "LOW_RISK": "probability < 0.25 (High precision legitimate; explicitly NOT guaranteed safe)",
+      "SUSPICIOUS": "0.25 <= probability < 0.7 (Ambiguous indicators; prompt citizen caution & registry verification)",
+      "HIGH_RISK": "probability >= 0.7 (High-confidence phishing indicators; trigger urgent warning)"
+    }
+  },
+  "hyperparameters": {
+    "n_estimators": 150,
+    "max_depth": 20,
+    "min_samples_split": 5,
+    "min_samples_leaf": 2,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "validation_metrics": {
+    "Accuracy": 0.9961785426469442,
+    "Precision (Phishing)": 0.9986198520481395,
+    "Recall (Phishing)": 0.9933007522925704,
+    "F1-Score": 0.9959532002752925,
+    "Specificity": 0.9987657977883097,
+    "False Positive Rate (FPR)": 0.0012342022116903634,
+    "False Negative Rate (FNR)": 0.006699247707429575,
+    "ROC-AUC": 0.9980404168036209,
+    "PR-AUC": 0.9986000222521421,
+    "Brier Score": 0.0040095346028916345,
+    "True Positives (TP)": 18089,
+    "False Positives (FP)": 25,
+    "True Negatives (TN)": 20231,
+    "False Negatives (FN)": 122,
+    "Training Time (s)": 13.25,
+    "Inference Latency (ms/sample)": 0.0058
+  },
+  "final_test_metrics": {
+    "Accuracy": 0.9957291408764546,
+    "Precision (Phishing)": 0.9968488266025375,
+    "Recall (Phishing)": 0.9917498556224734,
+    "F1-Score": 0.9942928039702233,
+    "Specificity": 0.9981179733544648,
+    "False Positive Rate (FPR)": 0.0018820266455351394,
+    "False Negative Rate (FNR)": 0.008250144377526606,
+    "ROC-AUC": 0.9973390352641309,
+    "PR-AUC": 0.9976849472484286,
+    "Brier Score": 0.004183133647032309,
+    "True Positives (TP)": 12021,
+    "False Positives (FP)": 38,
+    "True Negatives (TN)": 20153,
+    "False Negatives (FN)": 100,
+    "Inference Latency (ms/sample)": 0.0104
+  },
+  "environment": {
+    "python_version": "3.13.0",
+    "scikit_learn_version": "1.9.1",
+    "joblib_version": "1.6.0",
+    "platform": "win32"
+  },
+  "known_limitations": [
+    "URL shorteners hide target domain without network expansion",
+    "Homoglyph / Punycode is also used legitimately by Sinhala/Tamil domains",
+    "Phishing hosted on legitimate subdomains (e.g. docs.google.com) requires multi-factor evaluation"
+  ]
+}
